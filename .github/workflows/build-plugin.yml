@@ -1,0 +1,40 @@
+# Rebuilds the Claude plugin's Markdown-only skills whenever a publisher
+# (rivet-dev/website or rivet-dev/agents) updates the skills in this repo.
+name: build-plugin
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "plugin/skills/**"
+  workflow_dispatch:
+
+concurrency:
+  group: build-plugin
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build plugin skills
+        run: scripts/build-plugin.sh
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git add -A plugin
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: rebuild plugin skills"
+          git pull --rebase
+          git push

@@ -7,13 +7,20 @@
     "url": "https://rivet.dev"
   },
   "homepage": "https://rivet.dev/docs",
-  "repository": "https://github.com/rivet-dev/skills",
+  "repository": "https://github.com/rivet-dev/skills/tree/main/plugin",
   "license": "Apache-2.0",
-  "keywords": ["rivet", "actors", "workflows", "agentos", "sandbox-agent", "backend", "deploy"],
+  "keywords": [
+    "rivet",
+    "actors",
+    "workflows",
+    "agentos",
+    "sandbox-agent",
+    "backend",
+    "deploy"
+  ],
   "icon": "./icon.svg",
   "documentationUrl": "https://rivet.dev/docs",
   "supportUrl": "https://rivet.dev/support/",
   "privacyPolicyUrl": "https://rivet.dev/privacy/",
-  "termsOfServiceUrl": "https://rivet.dev/terms/",
-  "skills": ["./"]
+  "termsOfServiceUrl": "https://rivet.dev/terms/"
 }
