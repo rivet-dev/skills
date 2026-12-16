@@ -1,0 +1,19 @@
+{
+  "name": "rivet",
+  "displayName": "Rivet",
+  "description": "Build and run backends on Rivet: Rivet Actors, Workflows, agentOS, Sandbox Agent, Secure Exec and Dynamic Apps, plus the Rivet MCP server for inspecting and deploying to Rivet Cloud.",
+  "author": {
+    "name": "Rivet",
+    "url": "https://rivet.dev"
+  },
+  "homepage": "https://rivet.dev/docs",
+  "repository": "https://github.com/rivet-dev/skills",
+  "license": "Apache-2.0",
+  "keywords": ["rivet", "actors", "workflows", "agentos", "sandbox-agent", "backend", "deploy"],
+  "icon": "./icon.svg",
+  "documentationUrl": "https://rivet.dev/docs",
+  "supportUrl": "https://rivet.dev/support/",
+  "privacyPolicyUrl": "https://rivet.dev/privacy/",
+  "termsOfServiceUrl": "https://rivet.dev/terms/",
+  "skills": ["./"]
+}
