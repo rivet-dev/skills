@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rivet": {
+      "type": "http",
+      "url": "https://mcp.rivet.dev/mcp"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "rivet",
+  "description": "Rivet's Claude plugin: skills for building on Rivet and the Rivet MCP server.",
+  "owner": {
+    "name": "Rivet",
+    "url": "https://rivet.dev"
+  },
+  "plugins": [
+    {
+      "name": "rivet",
+      "source": "./",
+      "description": "Rivet skills and the Rivet MCP server."
+    }
+  ]
+}
