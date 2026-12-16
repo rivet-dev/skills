@@ -1,14 +1,8 @@
 # Rivet Skills
 
-Skills that teach coding agents to build with [Rivet](https://rivet.dev), packaged as a Claude plugin together with the Rivet MCP server.
+Skills that teach coding agents to build with [Rivet](https://rivet.dev).
 
 ## Install
-
-In Claude Code:
-
-```sh
-claude plugin install rivet --marketplace rivet-dev/skills
-```
 
 With any agent that reads skills:
 
@@ -16,12 +10,19 @@ With any agent that reads skills:
 npx skills add rivet-dev/skills
 ```
 
-## What's included
+As a Claude plugin, which also adds the Rivet MCP server:
 
-- **Skills** for Rivet Actors, Workflows, agentOS, Sandbox Agent, Secure Exec and Dynamic Apps, generated from the documentation at [rivet.dev/docs](https://rivet.dev/docs), with the example projects those docs embed.
-- **`rivet-deploy-image`**: deploys a Docker image to a Rivet Cloud cluster, or rolls it back, through the Rivet MCP server.
-- **`rivet-open-orange`**: runs a Cloudflare Workers project on Rivet with OpenOrange.
-- **The Rivet MCP server** at `https://mcp.rivet.dev/mcp`. It signs in with your Rivet account over OAuth and lets the agent search the Rivet API, inspect actors and namespaces, and deploy to your Rivet Cloud projects. The plugin sends nothing anywhere else and runs no local code, hooks or scripts.
+```sh
+claude plugin install rivet --marketplace rivet-dev/skills
+```
+
+## Claude plugin
+
+[`plugin/`](plugin) is the Claude plugin listed in Anthropic's directory. Its
+`skills/` folder is a Markdown-only copy of the skills in this repository,
+without the bundled examples, because the directory accepts no code from
+unverified publishers. `.github/workflows/build-plugin.yml` rebuilds it with
+`scripts/build-plugin.sh` on every push, so never edit `plugin/skills` by hand.
 
 ## Where the skills come from
 

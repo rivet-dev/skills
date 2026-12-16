@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "rivet",
-      "source": "./",
+      "source": "./plugin",
       "description": "Rivet skills and the Rivet MCP server."
     }
   ]
