@@ -314,7 +314,7 @@ Open the Inspector UI at `/ui/` on your server (for example, `http://localhost:2
 ### Agents
 
 - [Amp](references/agents/amp.md)
-- [Claude](references/agents/claude.md)
+- [Claude](references/agents/claude-page.md)
 - [Codex](references/agents/codex.md)
 - [Cursor](references/agents/cursor.md)
 - [OpenCode](references/agents/opencode.md)

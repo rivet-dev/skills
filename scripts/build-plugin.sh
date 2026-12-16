@@ -31,11 +31,29 @@ copy_skill() {
 	rm "$out/$name/SKILL.md.bak"
 }
 
+# The directory refuses any file named like an instruction file Claude Code
+# loads (CLAUDE.md, CLAUDE.local.md, AGENTS.md), in any case. Rename such
+# pages to NAME-page.md and point every relative link at the new name.
+rename_instruction_files() {
+	local file dir base renamed
+	while IFS= read -r -d '' file; do
+		dir=$(dirname "$file")
+		base=$(basename "$file" .md)
+		renamed="$base-page.md"
+		mv "$file" "$dir/$renamed"
+		find "$out" -type f -name '*.md' -print0 |
+			xargs -0 sed -i.bak -E "s#(\]\(([^)]*/)?)$base\.md([)\#])#\1$renamed\3#g"
+		find "$out" -type f -name '*.md.bak' -delete
+	done < <(find "$out" -type f \( -iname 'claude.md' -o -iname 'claude.local.md' -o -iname 'agents.md' \) -print0)
+}
+
 for dir in "$root"/*/ "$root"/skills/*/; do
 	dir=${dir%/}
 	[ -f "$dir/SKILL.md" ] || continue
 	copy_skill "$dir"
 done
+
+rename_instruction_files
 
 count=$(find "$out" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')
 [ "$count" -gt 0 ] || { echo "no skills found" >&2; exit 1; }
