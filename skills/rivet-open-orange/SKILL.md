@@ -26,7 +26,7 @@ Do the parts the user asks for. Each part needs the parts before it: set up, run
    pnpm add -g open-orange
    ```
 
-   When the shell then cannot find `orange`, run `pnpm setup`, which puts pnpm's global bin on `PATH`, and start a new shell. When the installed version is older than `pnpm view open-orange version`, a pnpm `minimumReleaseAge` limit held back a new release: run `pnpm add -g open-orange@latest`.
+   When the shell then cannot find `orange`, run `pnpm setup`, which puts pnpm's global bin on `PATH`, and start a new shell. When the installed version is older than `pnpm view open-orange version`, the `minimumReleaseAge` setting of pnpm held back a new release: run `pnpm add -g open-orange@latest`.
    Done when `orange --version` prints the latest version.
 
 2. **Check the project.** Run `orange doctor --json` in the Worker's directory. Fix each `check` event with `"status":"fail"` by its `hint`, and run doctor again. Show the user one table of the `binding` events: name, resource, `support`, and `hint`. For a migration, add the `durable_object_class` events: a class with `"migratable":false` cannot move, and its `hint` says why. When the `summary` event has `"mcp":{"configured":false}`, suggest the Rivet MCP once: `orange mcp` prints the command for the user's agent.
